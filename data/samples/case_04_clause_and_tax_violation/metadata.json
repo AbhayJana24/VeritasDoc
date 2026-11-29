@@ -1,0 +1,9 @@
+{
+  "id": "case_04_clause_and_tax_violation",
+  "name": "Scenario 4: Legal Clause Entailment Violations (Net-15, Late Fee & Tax Cap)",
+  "description": "Invoice demands Net-15 settlement (violating MSA Section 4.1 Net-45), 4.5% late fee (vs 1.5% cap), and 12.5% tax (vs 8.5% ceiling).",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_04_clause_and_tax_violation/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_04_clause_and_tax_violation/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_04_clause_and_tax_violation/invoice.pdf",
+  "historical_invoices": []
+}

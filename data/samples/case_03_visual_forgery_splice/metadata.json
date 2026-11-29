@@ -1,0 +1,9 @@
+{
+  "id": "case_03_visual_forgery_splice",
+  "name": "Scenario 3: Visual Pixel Splicing & PDF Font/Metadata Tampering",
+  "description": "Digitally altered invoice edited in Photoshop with an overlaid Grand Total patch ($19,400 instead of $11,232) caught by ELA & Font Forensics.",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_03_visual_forgery_splice/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_03_visual_forgery_splice/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_03_visual_forgery_splice/invoice.pdf",
+  "historical_invoices": []
+}

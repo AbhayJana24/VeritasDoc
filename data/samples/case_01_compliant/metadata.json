@@ -1,0 +1,9 @@
+{
+  "id": "case_01_compliant",
+  "name": "Scenario 1: 100% Compliant 3-Way Match (Approved)",
+  "description": "Clean invoice matching MSA rate caps, PO quantities, Net-45 payment terms, and digital forensics.",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_01_compliant/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_01_compliant/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_01_compliant/invoice.pdf",
+  "historical_invoices": []
+}

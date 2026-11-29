@@ -1,0 +1,9 @@
+{
+  "id": "case_02_rate_and_po_overbilling",
+  "name": "Scenario 2: MSA Rate-Card Overbilling & PO Quantity Inflation",
+  "description": "Vendor charges $245/hr for A100 nodes (violating $185/hr MSA cap) and bills 40 TB storage when PO only authorized 25 TB.",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_02_rate_and_po_overbilling/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_02_rate_and_po_overbilling/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_02_rate_and_po_overbilling/invoice.pdf",
+  "historical_invoices": []
+}

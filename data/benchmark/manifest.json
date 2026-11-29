@@ -1,0 +1,417 @@
+[
+  {
+    "triplet_id": "triplet_001",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_001/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_001/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_001/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": true,
+      "is_forged": false,
+      "expected_categories": []
+    }
+  },
+  {
+    "triplet_id": "triplet_002",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_002/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_002/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_002/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PO_QUANTITY_MISMATCH",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_003",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_003/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_003/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_003/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": true,
+      "expected_categories": [
+        "MATH_ERROR",
+        "METADATA_TAMPERING",
+        "VISUAL_FORGERY"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_004",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_004/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_004/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_004/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "LATE_FEE_CLAUSE_VIOLATION",
+        "PAYMENT_TERMS_VIOLATION",
+        "TAX_SURCHARGE_VIOLATION"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_005",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_005/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_005/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_005/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "MATH_ERROR",
+        "UNAPPROVED_LINE_ITEM"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_006",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_006/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_006/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_006/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PAYMENT_TERMS_VIOLATION",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_007",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_007/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_007/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_007/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": true,
+      "is_forged": false,
+      "expected_categories": []
+    }
+  },
+  {
+    "triplet_id": "triplet_008",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_008/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_008/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_008/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PO_QUANTITY_MISMATCH",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_009",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_009/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_009/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_009/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": true,
+      "expected_categories": [
+        "MATH_ERROR",
+        "METADATA_TAMPERING",
+        "VISUAL_FORGERY"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_010",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_010/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_010/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_010/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "LATE_FEE_CLAUSE_VIOLATION",
+        "PAYMENT_TERMS_VIOLATION",
+        "TAX_SURCHARGE_VIOLATION"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_011",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_011/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_011/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_011/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "MATH_ERROR",
+        "UNAPPROVED_LINE_ITEM"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_012",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_012/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_012/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_012/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PAYMENT_TERMS_VIOLATION",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_013",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_013/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_013/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_013/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": true,
+      "is_forged": false,
+      "expected_categories": []
+    }
+  },
+  {
+    "triplet_id": "triplet_014",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_014/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_014/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_014/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PO_QUANTITY_MISMATCH",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_015",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_015/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_015/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_015/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": true,
+      "expected_categories": [
+        "MATH_ERROR",
+        "METADATA_TAMPERING",
+        "VISUAL_FORGERY"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_016",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_016/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_016/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_016/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "LATE_FEE_CLAUSE_VIOLATION",
+        "PAYMENT_TERMS_VIOLATION",
+        "TAX_SURCHARGE_VIOLATION"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_017",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_017/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_017/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_017/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "MATH_ERROR",
+        "UNAPPROVED_LINE_ITEM"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_018",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_018/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_018/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_018/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PAYMENT_TERMS_VIOLATION",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_019",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_019/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_019/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_019/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": true,
+      "is_forged": false,
+      "expected_categories": []
+    }
+  },
+  {
+    "triplet_id": "triplet_020",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_020/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_020/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_020/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PO_QUANTITY_MISMATCH",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_021",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_021/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_021/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_021/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": true,
+      "expected_categories": [
+        "MATH_ERROR",
+        "METADATA_TAMPERING",
+        "VISUAL_FORGERY"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_022",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_022/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_022/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_022/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "LATE_FEE_CLAUSE_VIOLATION",
+        "PAYMENT_TERMS_VIOLATION",
+        "TAX_SURCHARGE_VIOLATION"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_023",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_023/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_023/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_023/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "MATH_ERROR",
+        "UNAPPROVED_LINE_ITEM"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_024",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_024/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_024/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_024/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PAYMENT_TERMS_VIOLATION",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_025",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_025/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_025/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_025/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": true,
+      "is_forged": false,
+      "expected_categories": []
+    }
+  },
+  {
+    "triplet_id": "triplet_026",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_026/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_026/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_026/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PO_QUANTITY_MISMATCH",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_027",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_027/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_027/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_027/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": true,
+      "expected_categories": [
+        "MATH_ERROR",
+        "METADATA_TAMPERING",
+        "VISUAL_FORGERY"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_028",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_028/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_028/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_028/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "LATE_FEE_CLAUSE_VIOLATION",
+        "PAYMENT_TERMS_VIOLATION",
+        "TAX_SURCHARGE_VIOLATION"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_029",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_029/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_029/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_029/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "MATH_ERROR",
+        "UNAPPROVED_LINE_ITEM"
+      ]
+    }
+  },
+  {
+    "triplet_id": "triplet_030",
+    "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_030/contract.pdf",
+    "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_030/po.pdf",
+    "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/benchmark/triplet_030/invoice.pdf",
+    "ground_truth": {
+      "is_compliant": false,
+      "is_forged": false,
+      "expected_categories": [
+        "PAYMENT_TERMS_VIOLATION",
+        "RATE_CARD_OVERBILLING"
+      ]
+    }
+  }
+]

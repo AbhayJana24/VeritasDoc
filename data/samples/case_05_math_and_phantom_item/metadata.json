@@ -1,0 +1,9 @@
+{
+  "id": "case_05_math_and_phantom_item",
+  "name": "Scenario 5: Phantom Unapproved SKU & Arithmetic Subtotal Discrepancy",
+  "description": "Includes an unapproved line item (SKU-999 AI Premium Support: $3,500) never listed on the PO, plus a $1,200 subtotal math inflation.",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_05_math_and_phantom_item/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_05_math_and_phantom_item/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_05_math_and_phantom_item/invoice.pdf",
+  "historical_invoices": []
+}

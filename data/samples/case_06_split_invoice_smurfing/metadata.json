@@ -1,0 +1,11 @@
+{
+  "id": "case_06_split_invoice_smurfing",
+  "name": "Scenario 6: Split-Invoice Approval Threshold Evasion (Smurfing)",
+  "description": "Vendor splits a $28,512 billing into two $14,256 invoices within 24 hours to bypass the MSA Section 6.3 $25,000 executive approval threshold.",
+  "contract_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_06_split_invoice_smurfing/contract.pdf",
+  "po_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_06_split_invoice_smurfing/po.pdf",
+  "invoice_path": "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_06_split_invoice_smurfing/invoice.pdf",
+  "historical_invoices": [
+    "/Users/abhayjana/Documents/Portfolio Projects/New Project/VeritasDoc/data/samples/case_06_split_invoice_smurfing/historical_invoice_part1.pdf"
+  ]
+}

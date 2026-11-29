@@ -1,0 +1,378 @@
+{
+  "num_triplets": 30,
+  "ablation_results": [
+    {
+      "configuration": "1. Baseline: Naive 3-Way Match Only (No RAG / No Forensics / No Math)",
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1_score": 0.5,
+      "exact_triplet_accuracy": 0.3333,
+      "forgery_roc_auc": 0.5,
+      "avg_latency_ms": 126.8,
+      "tp": 20,
+      "fp": 0,
+      "fn": 40,
+      "per_category": [
+        {
+          "category": "LATE_FEE_CLAUSE_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "MATH_ERROR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        {
+          "category": "METADATA_TAMPERING",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "PAYMENT_TERMS_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        {
+          "category": "PO_QUANTITY_MISMATCH",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "RATE_CARD_OVERBILLING",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "TAX_SURCHARGE_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "UNAPPROVED_LINE_ITEM",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "VISUAL_FORGERY",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      ]
+    },
+    {
+      "configuration": "2. Ablation A: 3-Way Match + Arithmetic Verifier (No Legal RAG / No Forensics)",
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6667,
+      "exact_triplet_accuracy": 0.5,
+      "forgery_roc_auc": 0.5,
+      "avg_latency_ms": 122.6,
+      "tp": 30,
+      "fp": 0,
+      "fn": 30,
+      "per_category": [
+        {
+          "category": "LATE_FEE_CLAUSE_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "MATH_ERROR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "METADATA_TAMPERING",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "PAYMENT_TERMS_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        {
+          "category": "PO_QUANTITY_MISMATCH",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "RATE_CARD_OVERBILLING",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "TAX_SURCHARGE_VIOLATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "UNAPPROVED_LINE_ITEM",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "VISUAL_FORGERY",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      ]
+    },
+    {
+      "configuration": "3. Ablation B: 3-Way Match + Hybrid Contract RAG + NLI (No Visual Forensics)",
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1_score": 0.9091,
+      "exact_triplet_accuracy": 0.8333,
+      "forgery_roc_auc": 0.5,
+      "avg_latency_ms": 124.7,
+      "tp": 50,
+      "fp": 0,
+      "fn": 10,
+      "per_category": [
+        {
+          "category": "LATE_FEE_CLAUSE_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "MATH_ERROR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "METADATA_TAMPERING",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "category": "PAYMENT_TERMS_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "PO_QUANTITY_MISMATCH",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "RATE_CARD_OVERBILLING",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "TAX_SURCHARGE_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "UNAPPROVED_LINE_ITEM",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "VISUAL_FORGERY",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      ]
+    },
+    {
+      "configuration": "4. VeritasDoc Full System (ELA/Font Forensics + Hybrid RAG + 3-Way Match)",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "exact_triplet_accuracy": 1.0,
+      "forgery_roc_auc": 1.0,
+      "avg_latency_ms": 124.4,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "per_category": [
+        {
+          "category": "LATE_FEE_CLAUSE_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "MATH_ERROR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "METADATA_TAMPERING",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "PAYMENT_TERMS_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "PO_QUANTITY_MISMATCH",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "RATE_CARD_OVERBILLING",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "category": "TAX_SURCHARGE_VIOLATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "UNAPPROVED_LINE_ITEM",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "VISUAL_FORGERY",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      ]
+    }
+  ],
+  "full_system_per_category": [
+    {
+      "category": "LATE_FEE_CLAUSE_VIOLATION",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "category": "MATH_ERROR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    {
+      "category": "METADATA_TAMPERING",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "category": "PAYMENT_TERMS_VIOLATION",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    {
+      "category": "PO_QUANTITY_MISMATCH",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "category": "RATE_CARD_OVERBILLING",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    {
+      "category": "TAX_SURCHARGE_VIOLATION",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "category": "UNAPPROVED_LINE_ITEM",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    {
+      "category": "VISUAL_FORGERY",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    }
+  ]
+}

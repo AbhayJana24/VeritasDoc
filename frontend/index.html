@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeritasDoc — AI Contract & Invoice Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Minimalist Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">VeritasDoc</span>
+        <span class="brand-tag">AI Invoice &amp; Contract Compliance</span>
+      </div>
+    </div>
+
+    <nav class="topbar-nav" role="tablist">
+      <button class="nav-tab active" data-view="workbench">1. Audit Workbench</button>
+      <button class="nav-tab" data-view="upload">2. Upload Your PDFs</button>
+      <button class="nav-tab" data-view="benchmark">3. AI Accuracy &amp; Benchmarks</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="settingsToggleBtn" class="icon-btn" title="Configure AI Engine Modules">
+        ⚙️ AI Engine Settings
+      </button>
+      <button id="themeToggle" class="icon-btn" title="Switch Light / Dark Mode">
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible AI Engine Settings Drawer (Keeps main UI uncluttered!) -->
+  <section id="settingsDrawer" class="settings-drawer hidden">
+    <div class="settings-inner">
+      <div class="settings-info">
+        <strong>AI Pipeline Configuration (Ablation Controls)</strong>
+        <span>Toggle individual AI verification engines to test how each module impacts detection accuracy.</span>
+      </div>
+      <div class="control-toggles">
+        <div class="pill-toggle-group">
+          <label class="control-label" for="ragModeSelect">Contract Search</label>
+          <select id="ragModeSelect" class="minimal-select compact">
+            <option value="hybrid">Hybrid Search (BM25 + Vector)</option>
+            <option value="bm25">Keyword Search Only (BM25)</option>
+            <option value="vector">Semantic Vector Only</option>
+          </select>
+        </div>
+
+        <label class="toggle-chip" title="Scans invoice pixels for Photoshop edits and font tampering">
+          <input type="checkbox" id="toggleForensics" checked />
+          <span>Visual Forgery Detection (ELA)</span>
+        </label>
+
+        <label class="toggle-chip" title="Verifies all line item multiplications, subtotals, and tax math">
+          <input type="checkbox" id="toggleMath" checked />
+          <span>Math &amp; Tax Verifier</span>
+        </label>
+
+        <label class="toggle-chip" title="Reads the Master Contract to check payment terms and late fee caps">
+          <input type="checkbox" id="toggleRag" checked />
+          <span>Contract Clause Reader (RAG)</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: AUDIT WORKBENCH -->
+  <main id="view-workbench" class="view-container active">
+    <!-- Step 1: Visual Sample Scenario Selector Cards -->
+    <section class="scenario-strip-section">
+      <div class="scenario-strip-header">
+        <span class="step-pill">Choose a Sample Case to Inspect</span>
+        <span id="scenarioBrief" class="scenario-brief"></span>
+      </div>
+      <div id="scenarioCardsTrack" class="scenario-cards-track"></div>
+      <!-- Hidden select kept for compatibility/accessibility -->
+      <select id="scenarioSelect" class="sr-only" aria-label="Select Scenario"></select>
+    </section>
+
+    <!-- Plain-English Executive Summary & KPI Banner -->
+    <section id="executiveBanner" class="executive-banner">
+      <div class="exec-left">
+        <div class="exec-badge-row">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="metricStatus" class="exec-verdict-badge">Checking...</span>
+          <span id="execHeadline" class="exec-headline">Loading audit summary...</span>
+        </div>
+        <p id="execPlainSummary" class="exec-subtext"></p>
+      </div>
+
+      <div class="exec-metrics">
+        <div class="exec-stat">
+          <span class="metric-label">Invoice Billed</span>
+          <span id="metricBilled" class="metric-value mono">—</span>
+        </div>
+        <div class="exec-stat">
+          <span class="metric-label">Approved to Pay</span>
+          <span id="metricVerified" class="metric-value mono text-safe">—</span>
+        </div>
+        <div class="exec-stat">
+          <span class="metric-label">Money Saved / Disputed</span>
+          <span id="metricDiscrepancy" class="metric-value mono highlight-loss">—</span>
+        </div>
+        <div class="exec-stat">
+          <span class="metric-label">Risk Score</span>
+          <span id="metricRisk" class="metric-value mono">—</span>
+        </div>
+        <div class="exec-stat">
+          <span class="metric-label">Tamper Risk</span>
+          <span id="metricForgery" class="metric-value mono">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Left Multi-Document Viewer + Right Friendly Audit Guide -->
+    <section class="workspace-grid">
+      <!-- Left Pane: Multi-Document & Forgery Previewer -->
+      <div class="pane document-pane">
+        <div class="pane-header">
+          <div class="segmented-control" id="canvasModeGroup">
+            <button class="seg-btn active" data-canvas="grounded" title="View invoice with numbered issue boxes">
+              📄 Invoice (Highlighted)
+            </button>
+            <button class="seg-btn" data-canvas="compare" title="Compare original invoice next to forgery heatmap">
+              🔍 Forgery X-Ray (Side-by-Side)
+            </button>
+            <button class="seg-btn" data-canvas="po" title="View the authorized Purchase Order">
+              📋 Purchase Order
+            </button>
+            <button class="seg-btn" data-canvas="contract" title="View the Master Service Agreement">
+              ⚖️ Master Contract
+            </button>
+          </div>
+
+          <div class="zoom-controls">
+            <button id="zoomOutBtn" class="zoom-btn" title="Zoom Out">−</button>
+            <span id="zoomLabel" class="mono muted-small">100%</span>
+            <button id="zoomInBtn" class="zoom-btn" title="Zoom In">+</button>
+          </div>
+        </div>
+
+        <div class="canvas-helper-bar">
+          <span id="canvasHelperText">💡 Tip: Hover or click any numbered box (#1, #2) on the document—or any issue card on the right—to cross-reference.</span>
+          <span id="docMetaSubtitle" class="mono muted-small"></span>
+        </div>
+
+        <div class="canvas-viewport">
+          <!-- Single Document Stage -->
+          <div id="canvasWrapper" class="canvas-stage">
+            <img id="docImage" alt="Audited Document Preview" />
+            <svg id="bboxOverlay" class="bbox-svg" preserveAspectRatio="none"></svg>
+          </div>
+
+          <!-- Side-by-Side Forgery Comparison Stage -->
+          <div id="compareWrapper" class="compare-stage hidden">
+            <div class="compare-col">
+              <div class="compare-caption">1. Original Submitted Invoice</div>
+              <div class="canvas-stage">
+                <img id="compareOrigImg" alt="Original Invoice" />
+              </div>
+            </div>
+            <div class="compare-col">
+              <div class="compare-caption">2. AI Error Level Analysis (ELA) Forgery Heatmap</div>
+              <div class="canvas-stage">
+                <img id="compareElaImg" alt="ELA Forgery Heatmap" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-footer">
+          <div class="legend-group">
+            <span class="legend-item"><i class="dot critical"></i>Critical Issue</span>
+            <span class="legend-item"><i class="dot high"></i>High Priority</span>
+            <span class="legend-item"><i class="dot medium"></i>Contract Policy</span>
+          </div>
+          <span id="forensicsQuickStats" class="mono muted-small"></span>
+        </div>
+      </div>
+
+      <!-- Right Pane: Friendly Step-by-Step Audit Breakdown -->
+      <div class="pane detail-pane">
+        <div class="pane-header">
+          <div class="segmented-control" id="detailTabGroup">
+            <button class="seg-btn active" data-tab="findings">
+              🚨 Issues Found (<span id="findingCountBadge">0</span>)
+            </button>
+            <button class="seg-btn" data-tab="matrix">
+              📊 Price &amp; Qty Check (3-Way Match)
+            </button>
+            <button class="seg-btn" data-tab="rag">
+              📜 Contract Clauses Checked
+            </button>
+            <button class="seg-btn" data-tab="forensics">
+              🔬 Forgery Scan Details
+            </button>
+            <button class="seg-btn" data-tab="json">
+              { } Export Data
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <!-- Sub-Tab 1: Audit Findings -->
+          <div id="tab-findings" class="subtab active">
+            <div id="findingsList" class="findings-list"></div>
+          </div>
+
+          <!-- Sub-Tab 2: 3-Way Match Matrix -->
+          <div id="tab-matrix" class="subtab">
+            <div class="friendly-explainer">
+              <strong>How 3-Way Matching Works:</strong> We compare every line on the <b>Vendor Invoice</b> against the maximum price allowed in your <b>Master Contract</b> and the exact quantity approved on your <b>Purchase Order</b>.
+            </div>
+            <div class="table-scroll">
+              <table class="minimal-table" id="matrixTable">
+                <thead>
+                  <tr>
+                    <th>Item Code</th>
+                    <th>Item Description</th>
+                    <th class="num">Contract Max Price</th>
+                    <th class="num">PO Approved Qty</th>
+                    <th class="num">Invoice Billed Qty</th>
+                    <th class="num">Invoice Unit Price</th>
+                    <th class="num">Invoice Line Total</th>
+                    <th>Check Result</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 3: Hybrid Contract RAG & Entailment -->
+          <div id="tab-rag" class="subtab">
+            <div class="friendly-explainer">
+              <strong>Automated Contract Reading (Hybrid RAG):</strong> The AI searches your Master Service Agreement for clauses governing <b>Payment Deadlines</b>, <b>Late Fees</b>, and <b>Tax Caps</b> to ensure the invoice doesn't sneak in unfavorable terms.
+            </div>
+            <div id="ragList" class="rag-list"></div>
+          </div>
+
+          <!-- Sub-Tab 4: Forensics Trace -->
+          <div id="tab-forensics" class="subtab">
+            <div class="friendly-explainer">
+              <strong>Document Forgery Forensics:</strong> Checks if the PDF was edited in image software (like Photoshop or Canva), if mismatched fonts were pasted over numbers, or if pixel compression shows signs of tampering.
+            </div>
+            <div id="forensicsDetailBox" class="forensics-detail"></div>
+          </div>
+
+          <!-- Sub-Tab 5: Canonical JSON -->
+          <div id="tab-json" class="subtab">
+            <div class="json-toolbar">
+              <span>Download the structured audit report for accounting/ERP integration.</span>
+              <button id="downloadJsonBtn" class="primary-btn compact-btn">⬇️ Download Report (.json)</button>
+            </div>
+            <pre id="jsonViewer" class="json-pre mono"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CUSTOM PDF TRIPLET UPLOAD -->
+  <main id="view-upload" class="view-container">
+    <div class="upload-wrapper">
+      <div class="card-panel upload-card">
+        <h2 class="section-heading">Upload Your Own Documents to Audit</h2>
+        <p class="section-sub">Select three PDF files—your Master Contract, Purchase Order, and the Vendor Invoice—to run all visual forgery and compliance checks in seconds.</p>
+
+        <form id="uploadForm" class="upload-form">
+          <div class="upload-grid">
+            <label class="file-drop" id="dropContract">
+              <span class="file-step">Step 1 · Master Contract (MSA)</span>
+              <span class="file-hint">Contains agreed rate caps &amp; legal payment terms (.pdf)</span>
+              <input type="file" name="contract_pdf" id="fileContract" accept="application/pdf" required />
+              <span class="file-selected-name" id="nameContract">No file chosen</span>
+            </label>
+            <label class="file-drop" id="dropPo">
+              <span class="file-step">Step 2 · Purchase Order (PO)</span>
+              <span class="file-hint">Lists the items &amp; quantities you ordered (.pdf)</span>
+              <input type="file" name="po_pdf" id="filePo" accept="application/pdf" required />
+              <span class="file-selected-name" id="namePo">No file chosen</span>
+            </label>
+            <label class="file-drop" id="dropInv">
+              <span class="file-step">Step 3 · Vendor Invoice</span>
+              <span class="file-hint">The bill you received from the vendor (.pdf)</span>
+              <input type="file" name="invoice_pdf" id="fileInv" accept="application/pdf" required />
+              <span class="file-selected-name" id="nameInv">No file chosen</span>
+            </label>
+          </div>
+          <div class="upload-actions">
+            <button type="submit" id="uploadSubmitBtn" class="primary-btn">🔍 Run Full AI Compliance &amp; Forgery Audit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: CAPSTONE ABLATION BENCHMARK -->
+  <main id="view-benchmark" class="view-container">
+    <div class="benchmark-wrapper">
+      <div class="benchmark-header">
+        <div>
+          <h2 class="section-heading">AI System Accuracy &amp; Capstone Ablation Study</h2>
+          <p class="section-sub">Tested on 30 synthetic (Contract, Purchase Order, Invoice) triplets containing planted overcharges, legal clause conflicts, math errors, and Photoshop pixel forgeries.</p>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="panel-title">1. How Each AI Module Improves Accuracy (Ablation Study)</h3>
+        <p class="section-intro">Notice how adding the Math Verifier, Hybrid Contract RAG, and Visual Forgery Forensics progressively boosts Recall from 33.3% to 100.0%.</p>
+        <div class="table-scroll">
+          <table class="minimal-table" id="ablationTable">
+            <thead>
+              <tr>
+                <th>AI Pipeline Configuration</th>
+                <th class="num">Precision</th>
+                <th class="num">Recall (Catch Rate)</th>
+                <th class="num">F1-Score</th>
+                <th class="num">Exact Triplet Match</th>
+                <th class="num">Forgery ROC-AUC</th>
+                <th class="num">Speed per Doc</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="panel-title">2. Detection Accuracy by Issue Type (Full VeritasDoc System)</h3>
+        <div id="categoryBars" class="category-bars"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
